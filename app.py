@@ -103,7 +103,7 @@ if page == 'Scanner NASDAQ':
         d["EMA9"]=c.ewm(span=9,adjust=False).mean()
         d["EMA20"]=c.ewm(span=20,adjust=False).mean()
         typical=(h+l+c)/3
-        d["VWAP"]=((typical*v).cumsum()/v.replace(0,np.nan).cumsum()).fillna(method="ffill")
+        d["VWAP"]=((typical*v).cumsum()/v.replace(0,np.nan).cumsum()).ffill()
         d["VolAvg20"]=v.rolling(20).mean()
         d["RVOL"]=v/(d["VolAvg20"].replace(0,np.nan))
         d["Range"]=h-l
